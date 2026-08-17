@@ -1,0 +1,40 @@
+{
+  "name": "buildtrail",
+  "displayName": "BuildTrail",
+  "description": "A local-first visual project journal and editable devlog exporter.",
+  "version": "0.1.0",
+  "publisher": "zeroto1",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["devlog", "journal", "timeline", "local-first"],
+  "activationEvents": [
+    "onCommand:buildtrail.addEntry",
+    "onCommand:buildtrail.showTimeline",
+    "onCommand:buildtrail.exportDevlog",
+    "onCommand:buildtrail.auditReadiness"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "buildtrail.addEntry", "title": "BuildTrail: Add Journal Entry" },
+      { "command": "buildtrail.showTimeline", "title": "BuildTrail: Show Timeline" },
+      { "command": "buildtrail.exportDevlog", "title": "BuildTrail: Export Devlog Markdown" },
+      { "command": "buildtrail.auditReadiness", "title": "BuildTrail: Audit Ship Readiness" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.92.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
